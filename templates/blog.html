@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-center slide-up" style="max-width: 1100px;">
+    
+    <div style="text-align: center; margin-bottom: 60px;">
+        <h1 class="hero-title">Feline Insights Blog</h1>
+        <p class="hero-subtitle">Expert tips on understanding your cat's emotional signals, vocalizations, and body language.</p>
+    </div>
+
+    <div class="grid-2-col" style="align-items: start;">
+        
+        <div class="info-card delay-1">
+            <div class="card-icon" style="background: #FEF2F2; color: #EF4444;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Handling Aggression</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                Aggression arises from fear, territory disputes, or over-stimulation. 
+                <strong>Signs:</strong> Flattened ears, hissing, growling, dilated pupils, swishing tail.
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Action Plan:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-check" style="color: #EF4444; font-size: 0.8rem;"></i> <strong>Stop Interaction:</strong> Do not shout or punish; this increases fear. Freeze and avoid eye contact.</li>
+                <li><i class="fas fa-check" style="color: #EF4444; font-size: 0.8rem;"></i> <strong>The "Time-Out":</strong> Calmly leave the room. Give the cat 20-30 minutes to reset their adrenaline levels.</li>
+                <li><i class="fas fa-check" style="color: #EF4444; font-size: 0.8rem;"></i> <strong>Redirected Aggression:</strong> If they saw a stray cat outside, block the window view.</li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-1">
+            <div class="card-icon" style="background: #EFF6FF; color: #3B82F6;">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Soothing Fear & Anxiety</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                Anxiety can be triggered by new environments, loud noises, or changes in routine.
+                <strong>Signs:</strong> Hiding, crouching low, rapid breathing, wide eyes ("saucer eyes").
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Action Plan:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-check" style="color: #3B82F6; font-size: 0.8rem;"></i> <strong>Vertical Safety:</strong> Cats feel safer up high. Ensure access to shelves or cat trees.</li>
+                <li><i class="fas fa-check" style="color: #3B82F6; font-size: 0.8rem;"></i> <strong>Scent Soothing:</strong> Use synthetic pheromones (like Feliway) or leave a shirt with your scent near them.</li>
+                <li><i class="fas fa-check" style="color: #3B82F6; font-size: 0.8rem;"></i> <strong>The Slow Blink:</strong> Look at them and slowly close/open your eyes to signal "I am not a threat."</li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-2">
+            <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
+                <i class="fas fa-notes-medical"></i>
+            </div>
+            <h3>Detecting Pain</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                Cats are masters at hiding pain. Our AI is trained to detect subtle facial tension that indicates distress.
+                <strong>Signs:</strong> Furrowed brow, squinted eyes, hunched posture.
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Action Plan:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-check" style="color: #D97706; font-size: 0.8rem;"></i> <strong>Monitor Habits:</strong> A sudden change in litter box usage or appetite is a major red flag.</li>
+                <li><i class="fas fa-check" style="color: #D97706; font-size: 0.8rem;"></i> <strong>Vocal Changes:</strong> Low-pitched growls or sharp, high-pitched yowls often indicate physical pain.</li>
+                <li><i class="fas fa-check" style="color: #D97706; font-size: 0.8rem;"></i> <strong>Vet Visit:</strong> If the AI predicts "Paining" or "Sadness" consistently, consult a vet immediately.</li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-2">
+            <div class="card-icon" style="background: #F5F3FF; color: #7C3AED;">
+                <i class="fas fa-microphone-alt"></i>
+            </div>
+            <h3>Decoding Vocalizations</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                Cats use specific frequencies to communicate. Our LSTM model analyzes pitch and intensity to decode these.
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Common Sounds:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-volume-up" style="color: #7C3AED; font-size: 0.8rem;"></i> <strong>Trill/Chirp:</strong> A friendly greeting, often used by mothers to kittens. Means "Hello!" or "Follow me."</li>
+                <li><i class="fas fa-volume-up" style="color: #7C3AED; font-size: 0.8rem;"></i> <strong>Caterwaul:</strong> A loud, drawn-out moan. Indicates mating behavior or extreme territorial stress.</li>
+                <li><i class="fas fa-volume-up" style="color: #7C3AED; font-size: 0.8rem;"></i> <strong>Chatter:</strong> Rapid teeth clicking when spotting prey (birds/bugs). Indicates excitement or frustration.</li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-3">
+            <div class="card-icon" style="background: #F3F4F6; color: #6B7280;">
+                <i class="fas fa-couch"></i>
+            </div>
+            <h3>Curing Boredom</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                <strong>Signs:</strong> Over-grooming, pacing, attacking ankles, or destructive scratching.
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Action Plan:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-check" style="color: #6B7280; font-size: 0.8rem;"></i> <strong>Food Puzzles:</strong> Make them work for their food to stimulate their natural hunting instincts.</li>
+                <li><i class="fas fa-check" style="color: #6B7280; font-size: 0.8rem;"></i> <strong>Rotation:</strong> Rotate toys weekly so they always seem "new."</li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-3">
+            <div class="card-icon" style="background: #ECFDF5; color: #10B981;">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3>Maintaining Happiness</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                <strong>Signs:</strong> Upright tail with a curled tip, slow blinking, kneading ("making biscuits"), purring.
+            </p>
+            <hr style="border: 0; border-top: 1px solid #F3F4F6; margin: 15px 0;">
+            <h4 style="font-size: 1rem; color: var(--primary-brand);">Action Plan:</h4>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li><i class="fas fa-check" style="color: #10B981; font-size: 0.8rem;"></i> <strong>Bonding:</strong> Engage in 15 mins of interactive play daily.</li>
+                <li><i class="fas fa-check" style="color: #10B981; font-size: 0.8rem;"></i> <strong>Routine:</strong> Cats thrive on predictability. Feed and play at the same times.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div style="margin-top: 80px; margin-bottom: 40px; text-align: center; background: #EEF2FF; padding: 40px; border-radius: 20px;">
+        <h2 style="font-size: 2rem; margin-bottom: 10px; font-family: 'Fredoka', sans-serif; color: var(--primary-brand);">Analyze Your Cat's Mood</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            Not sure if that meow was happy or annoyed? Let our AI decide.
+        </p>
+        <a href="{{ url_for('predict') }}" class="btn-main" style="display: inline-flex; width: auto; margin: 0 auto;">
+            Try Emotion Detection <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+{% endblock %}

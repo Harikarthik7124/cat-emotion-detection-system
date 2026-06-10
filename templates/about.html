@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-center slide-up">
+    
+    <h1 class="hero-title">About MeowMood</h1>
+    <p class="hero-subtitle" style="max-width: 800px; margin-bottom: 50px;">
+        A comprehensive AI system designed to decode feline emotional states through the dual analysis of facial expressions and vocalizations.
+    </p>
+
+    <div class="info-card delay-1" style="margin-bottom: 40px;">
+        <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>The Solution</h3>
+        <p style="margin-top: 15px; line-height: 1.8; color: var(--text-main);">
+            The AI-Based Cat Emotion Detector aims to bridge the communication gap between pets and owners by analyzing cat emotions through deep learning techniques. Unlike simple classifiers, this system processes two distinct modalities: <strong>Visual Data (Facial Expressions)</strong> and <strong>Audio Data (Vocalizations)</strong>.
+        </p>
+        <p style="margin-top: 15px; line-height: 1.8; color: var(--text-main);">
+            By leveraging advanced Computer Vision for facial analysis and Recurrent Neural Networks for voice recognition, the project provides an accurate, user-friendly tool. The system classifies complex emotional states such as <strong>Happiness, Sadness, Anger, and Fear</strong>, offering pet owners valuable insights into their cat's behavior to respond appropriately to their needs.
+        </p>
+    </div>
+
+    <div class="grid-2-col">
+        <div class="info-card delay-2">
+            <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+            <h3>Core Technology</h3>
+            <p style="margin-bottom: 15px;">
+                Our system is built on a robust deep learning pipeline that handles data collection, preprocessing, and classification:
+            </p>
+            <ul class="tech-list">
+                <li>
+                    <i class="fas fa-check-circle" style="color: var(--primary-brand);"></i> 
+                    <span><strong>CNN Architecture:</strong> We utilize Convolutional Neural Networks (like MobileNetV2) to extract spatial features from facial images.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle" style="color: var(--primary-brand);"></i> 
+                    <span><strong>LSTM Networks:</strong> Long Short-Term Memory models analyze the temporal sequences in audio data (pitch, intensity).</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle" style="color: var(--primary-brand);"></i> 
+                    <span><strong>Flask Backend:</strong> A lightweight, high-performance web server that integrates the trained models for real-time inference.</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-3">
+            <div class="card-icon"><i class="fas fa-cogs"></i></div>
+            <h3>Key Features</h3>
+            <ul class="tech-list" style="margin-top: 10px;">
+                <li>
+                    <i class="fas fa-camera" style="color: var(--text-muted);"></i> 
+                    <span><strong>Multi-Modal Input:</strong> Seamlessly accepts both image formats (JPG, PNG) and audio files (WAV, MP3) for analysis.</span>
+                </li>
+                <li>
+                    <i class="fas fa-chart-bar" style="color: var(--text-muted);"></i> 
+                    <span><strong>Confidence Metrics:</strong> Displays probabilistic confidence scores to indicate the certainty of each prediction.</span>
+                </li>
+                <li>
+                    <i class="fas fa-shield-alt" style="color: var(--text-muted);"></i> 
+                    <span><strong>Error Handling:</strong> Robust preprocessing to handle noisy data or invalid inputs effectively.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="info-card delay-2" style="margin-top: 40px; text-align: center;">
+        <h3 style="margin-bottom: 30px;">How The System Works</h3>
+        
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; text-align: left;">
+            
+            <div style="flex: 1; min-width: 250px;">
+                <h4 style="color: var(--primary-brand);">1. Input Processing</h4>
+                <p style="font-size: 0.95rem;">
+                    Users upload raw media files. The system immediately applies preprocessing: images are resized and normalized, while audio is converted into spectrograms to extract key features like pitch and intensity.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 250px;">
+                <h4 style="color: var(--primary-brand);">2. Feature Extraction</h4>
+                <p style="font-size: 0.95rem;">
+                    The processed data is fed into our dual-model engine. The CNN identifies visual patterns (eyes, ears, whiskers), while the LSTM decodes the sequential patterns in the cat's meow.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 250px;">
+                <h4 style="color: var(--primary-brand);">3. Prediction & Insight</h4>
+                <p style="font-size: 0.95rem;">
+                    The system aggregates the results and outputs the dominant emotion class. This insight helps owners understand if a cat is stressed, happy, or defensive.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div style="margin-top: 60px; margin-bottom: 40px;">
+        <a href="{{ url_for('predict') }}" class="btn-main" style="display: inline-flex; width: auto; margin: 0 auto;">
+            Experience the Technology <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+</section>
+{% endblock %}

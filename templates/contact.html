@@ -1,0 +1,121 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-center slide-up" style="max-width: 1000px;">
+    
+    <div style="text-align: center; margin-bottom: 60px;">
+        <h1 class="hero-title">Get in Touch</h1>
+        <p class="hero-subtitle">Have questions about the AI or want to collaborate? We'd love to hear from you.</p>
+    </div>
+
+    <div class="grid-2-col" style="align-items: start; gap: 50px;">
+        
+        <div class="info-card delay-1" style="height: 100%;">
+            <h3 style="margin-bottom: 30px;">Contact Information</h3>
+            
+            <ul class="tech-list" style="font-size: 1rem;">
+                <li style="margin-bottom: 25px;">
+                    <div class="card-icon" style="width: 45px; height: 45px; margin-bottom: 0; margin-right: 15px; font-size: 1.2rem;">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <strong style="display: block; color: var(--text-main);">Email Us</strong>
+                        <span style="color: var(--text-muted);">support@meowmood.ai</span>
+                    </div>
+                </li>
+
+                <li style="margin-bottom: 25px;">
+                    <div class="card-icon" style="width: 45px; height: 45px; margin-bottom: 0; margin-right: 15px; font-size: 1.2rem;">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div>
+                        <strong style="display: block; color: var(--text-main);">GitHub</strong>
+                        <span style="color: var(--text-muted);">github.com/meowmood-project</span>
+                    </div>
+                </li>
+
+                <li style="margin-bottom: 25px;">
+                    <div class="card-icon" style="width: 45px; height: 45px; margin-bottom: 0; margin-right: 15px; font-size: 1.2rem;">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <strong style="display: block; color: var(--text-main);">Location</strong>
+                        <span style="color: var(--text-muted);">AI Research Lab, Tech City</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="info-card delay-2">
+            <h3 style="margin-bottom: 20px;">Send a Message</h3>
+            
+            <form id="contactForm" onsubmit="sendMessage(event)">
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-main); font-size: 0.9rem;">Full Name</label>
+                    <input type="text" id="contact-name" required placeholder="John Doe">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-main); font-size: 0.9rem;">Email Address</label>
+                    <input type="email" id="contact-email" required placeholder="john@example.com">
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-main); font-size: 0.9rem;">Message</label>
+                    <textarea id="contact-message" rows="4" required placeholder="How can we help you?"></textarea>
+                </div>
+
+                <button id="btn-submit" class="btn-main" style="width: 100%; justify-content: center; cursor: pointer;">
+                    Send Message <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+async function sendMessage(event) {
+    event.preventDefault(); // Stop page reload
+
+    const name = document.getElementById('contact-name').value;
+    const email = document.getElementById('contact-email').value;
+    const message = document.getElementById('contact-message').value;
+    const btn = document.getElementById('btn-submit');
+
+    // 1. Loading State
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+
+    try {
+        // 2. Send to Backend
+        const response = await fetch('/submit_message', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, message })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            alert("✅ " + data.message);
+            document.getElementById('contactForm').reset();
+        } else {
+            alert("❌ Error: " + data.error);
+        }
+
+    } catch (error) {
+        console.error('Error:', error);
+        alert("❌ Server Error. Please try again.");
+    }
+
+    // 3. Reset Button
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+}
+</script>
+{% endblock %}

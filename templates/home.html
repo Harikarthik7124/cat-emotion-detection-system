@@ -1,0 +1,132 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="position: fixed; top: -100px; left: -100px; width: 400px; height: 400px; background: var(--primary-brand); opacity: 0.05; border-radius: 50%; filter: blur(80px); z-index: -1;"></div>
+<div style="position: fixed; bottom: 50px; right: -50px; width: 300px; height: 300px; background: #9333ea; opacity: 0.05; border-radius: 50%; filter: blur(80px); z-index: -1;"></div>
+
+<section class="content-center">
+    
+    <div style="position: relative; width: 150px; margin: 0 auto;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; height: 140px; background: var(--primary-brand); opacity: 0.15; border-radius: 50%; filter: blur(20px);"></div>
+        <div class="cat-head floating delay-1">
+            <div class="ear left"></div><div class="ear right"></div>
+            <div class="face">
+                <div class="eye left"><div class="pupil"></div></div>
+                <div class="eye right"><div class="pupil"></div></div>
+                <div class="nose"></div><div class="mouth-line"></div>
+                <div class="whiskers left"></div><div class="whiskers right"></div>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="hero-title slide-up delay-1" style="margin-top: 30px;">
+        Unlock Your Cat's <br>
+        <span class="gradient-text">Hidden Emotions.</span>
+    </h1>
+    
+    <p class="hero-subtitle slide-up delay-2">
+        Don't just guess. Use our AI-powered translator to understand if your cat is happy, angry, or just asking for treats.
+    </p>
+    
+    <div class="hero-actions slide-up delay-2">
+        <a href="{{ url_for('predict') }}" class="btn-main">
+            <i class="fas fa-magic"></i> Analyze Now
+        </a>
+        <a href="{{ url_for('about') }}" class="btn-outline">
+            See How It Works
+        </a>
+    </div>
+
+    <div class="slide-up delay-3" style="margin-top: 100px;">
+        <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 30px;">Why Cat Owners Love MeowMood</p>
+        
+        <div class="grid-3-col">
+            
+            <div class="feature-card">
+                <div class="icon-box" style="background: #EEF2FF; color: var(--primary-brand);">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h4>Instant Results</h4>
+                <p>Get emotional analysis in seconds with our optimized AI engine.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-box" style="background: #F0FDF4; color: #16A34A;">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h4>High Accuracy</h4>
+                <p>Powered by MobileNetV2 & LSTM for precise visual and audio decoding.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-box" style="background: #FFF7ED; color: #EA580C;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Privacy First</h4>
+                <p>We process data securely. Your cat's photos are never stored permanently.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Gradient Text Effect */
+    .gradient-text {
+        background: linear-gradient(135deg, var(--primary-brand), #9333ea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+    }
+
+    /* Grid Layout for Features */
+    .grid-3-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        text-align: left;
+    }
+
+    /* Modern Feature Card */
+    .feature-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+        border-color: rgba(79, 70, 229, 0.1);
+    }
+
+    .feature-card h4 {
+        margin: 15px 0 8px 0;
+        font-size: 1.1rem;
+        color: var(--text-main);
+    }
+
+    .feature-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* Icon Styling */
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}

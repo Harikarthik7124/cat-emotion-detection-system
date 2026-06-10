@@ -1,0 +1,13 @@
+.vscode/
+.ipynb_checkpoints/
+*.db
+temp_audio.wav
+uploads/
+raw_audio/
+raw_images/
+clean_audio/
+clean_images/
+processed_npy/
+spectograms/
+__pycache__/
+*.pyc 

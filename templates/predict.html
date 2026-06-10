@@ -1,0 +1,166 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="content-center slide-up" style="max-width: 1000px;">
+
+    <!-- HEADER -->
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2 class="hero-title">AI Analysis Lab</h2>
+        <p class="hero-subtitle">
+            Upload media to decode feline emotions with precision.
+        </p>
+
+        <div class="tab-header">
+            <button id="btn-tab-image" class="tab-btn active" onclick="switchTab('image')">
+                <i class="fas fa-camera"></i> Photo Analysis
+            </button>
+            <button id="btn-tab-audio" class="tab-btn" onclick="switchTab('audio')">
+                <i class="fas fa-microphone"></i> Audio Analysis
+            </button>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+
+        <!-- ================= IMAGE SECTION ================= -->
+        <div id="image-section" class="upload-card">
+
+            <div id="drop-img" class="dashed-box">
+                <div class="icon-circle"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Drop Cat Photo Here</h3>
+                <p style="font-size:0.9rem; color: var(--text-muted); margin-top: 8px;">
+                    Supports JPG, PNG, WEBP
+                </p>
+            </div>
+            <input type="file" id="input-img" hidden accept="image/*">
+
+            <div id="img-result" class="result-card hidden" style="text-align: left;">
+                <div class="result-grid">
+
+                    <!-- IMAGE PREVIEW -->
+                    <div id="preview-container" class="hidden">
+                        <img id="preview-img" alt="Cat Preview">
+                    </div>
+
+                    <!-- IMAGE RESULT -->
+                    <div>
+                        <div class="result-pill">
+                            <i class="fas fa-check-circle"></i> Image Analysis
+                        </div>
+
+                        <h2 id="img-emotion" class="emotion-title">Unknown</h2>
+
+                        <p class="result-desc">
+                            Based on facial cues detected using MobileNetV2.
+                        </p>
+
+                        <div class="confidence-wrapper">
+                            <span class="conf-label">Confidence Score</span>
+                            <span id="img-confidence-text" class="conf-value">0%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="img-bar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+       <!-- ================= AUDIO SECTION ================= -->
+<div id="audio-section" class="upload-card hidden">
+
+    <div id="drop-audio" class="dashed-box">
+        <div class="icon-circle"><i class="fas fa-music"></i></div>
+        <h3>Drop Audio Clip Here</h3>
+        <p style="font-size:0.9rem; color: var(--text-muted); margin-top: 8px;">
+            Supports WAV, MP3
+        </p>
+    </div>
+    <input type="file" id="input-audio" hidden accept="audio/*">
+
+    <!-- AUDIO RESULT (MATCH IMAGE PANEL) -->
+    <div id="audio-result" class="result-card hidden" style="text-align: left;">
+        <div class="result-grid">
+
+            <!-- AUDIO PREVIEW (LEFT) -->
+            <div id="audio-preview-container" class="hidden audio-preview-box">
+                <i class="fas fa-wave-square"></i>
+                <audio id="audio-player" controls></audio>
+                <p id="audio-duration" class="audio-duration"></p>
+            </div>
+
+            <!-- AUDIO RESULT INFO (RIGHT) -->
+            <div>
+                <div class="result-pill">
+                    <i class="fas fa-check-circle"></i> Audio Analysis
+                </div>
+
+                <h2 id="audio-emotion" class="emotion-title">Unknown</h2>
+
+                <p class="result-desc">
+                    Detected from vocal patterns (pitch, tone, frequency)
+                    using LSTM-based temporal analysis.
+                </p>
+
+                <div class="confidence-wrapper">
+                    <span class="conf-label">Confidence Score</span>
+                    <span id="audio-confidence-text" class="conf-value">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="audio-bar" class="progress-fill"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- RESPONSIVE GRID -->
+<style>
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.result-desc {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.audio-preview-box {
+    margin-top: 30px;
+    text-align: center;
+    padding: 24px;
+    background: #f8f9fa;
+    border-radius: 14px;
+}
+
+.audio-preview-box i {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: var(--accent-black);
+}
+
+.audio-preview-box audio {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .emotion-title {
+        font-size: 2.5rem;
+    }
+}
+</style>
+
+{% endblock %}
